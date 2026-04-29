@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300">
+  <defs>
+    <style>
+      @keyframes drift1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(12px,-8px); } }
+      @keyframes drift2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-10px,14px); } }
+      @keyframes drift3 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(8px,10px); } }
+      @keyframes drift4 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-14px,-6px); } }
+      @keyframes drift5 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(6px,-12px); } }
+      @keyframes drift6 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-8px,8px); } }
+      @keyframes pulse { 0%,100% { opacity: 0.3; } 50% { opacity: 0.7; } }
+      @keyframes pulse2 { 0%,100% { opacity: 0.2; } 50% { opacity: 0.5; } }
+      @keyframes glitch {
+        0%,87%,100% { transform: translate(0,0); opacity: 1; }
+        88% { transform: translate(-2px,1px); opacity: 0.8; }
+        89% { transform: translate(2px,-1px); opacity: 0.9; }
+        90% { transform: translate(-1px,0); opacity: 0.7; }
+        91% { transform: translate(0,0); opacity: 1; }
+      }
+      @keyframes glitch-r {
+        0%,87%,100% { transform: translate(0,0); opacity: 0; }
+        88% { transform: translate(3px,0); opacity: 0.4; }
+        89% { transform: translate(-1px,1px); opacity: 0.3; }
+        90% { transform: translate(2px,-1px); opacity: 0.5; }
+        91% { transform: translate(0,0); opacity: 0; }
+      }
+      @keyframes glitch-c {
+        0%,87%,100% { transform: translate(0,0); opacity: 0; }
+        88% { transform: translate(-3px,1px); opacity: 0.3; }
+        89% { transform: translate(2px,0); opacity: 0.4; }
+        90% { transform: translate(-1px,-1px); opacity: 0.3; }
+        91% { transform: translate(0,0); opacity: 0; }
+      }
+      @keyframes scanline {
+        0% { transform: translateY(-300px); }
+        100% { transform: translateY(300px); }
+      }
+      @keyframes fade-sub { 0%,100% { opacity: 0.5; } 50% { opacity: 0.7; } }
+      @keyframes edge-pulse { 0%,100% { opacity: 0.06; } 50% { opacity: 0.15; } }
+      @keyframes edge-pulse2 { 0%,100% { opacity: 0.04; } 50% { opacity: 0.12; } }
+
+      .d1 { animation: drift1 14s ease-in-out infinite; }
+      .d2 { animation: drift2 18s ease-in-out infinite; }
+      .d3 { animation: drift3 12s ease-in-out infinite; }
+      .d4 { animation: drift4 16s ease-in-out infinite; }
+      .d5 { animation: drift5 20s ease-in-out infinite; }
+      .d6 { animation: drift6 15s ease-in-out infinite; }
+      .p1 { animation: pulse 6s ease-in-out infinite; }
+      .p2 { animation: pulse2 8s ease-in-out infinite; }
+      .ep { animation: edge-pulse 7s ease-in-out infinite; }
+      .ep2 { animation: edge-pulse2 9s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <!-- background -->
+  <rect width="900" height="300" fill="#0d1117"/>
+
+  <!-- network edges -->
+  <g stroke="#c9a0dc" stroke-width="0.5">
+    <line x1="120" y1="60" x2="250" y2="110" class="ep"/>
+    <line x1="250" y1="110" x2="400" y2="80" class="ep2"/>
+    <line x1="400" y1="80" x2="520" y2="130" class="ep"/>
+    <line x1="520" y1="130" x2="680" y2="70" class="ep2"/>
+    <line x1="680" y1="70" x2="800" y2="120" class="ep"/>
+    <line x1="80" y1="200" x2="200" y2="170" class="ep2"/>
+    <line x1="200" y1="170" x2="350" y2="220" class="ep"/>
+    <line x1="350" y1="220" x2="500" y2="190" class="ep2"/>
+    <line x1="500" y1="190" x2="650" y2="240" class="ep"/>
+    <line x1="650" y1="240" x2="820" y2="200" class="ep2"/>
+    <line x1="120" y1="60" x2="200" y2="170" class="ep"/>
+    <line x1="250" y1="110" x2="350" y2="220" class="ep2"/>
+    <line x1="520" y1="130" x2="500" y2="190" class="ep"/>
+    <line x1="680" y1="70" x2="650" y2="240" class="ep2"/>
+    <line x1="800" y1="120" x2="820" y2="200" class="ep"/>
+    <line x1="400" y1="80" x2="350" y2="220" class="ep2"/>
+    <line x1="50" y1="140" x2="120" y2="60" class="ep"/>
+    <line x1="50" y1="140" x2="80" y2="200" class="ep2"/>
+    <line x1="850" y1="160" x2="800" y2="120" class="ep"/>
+    <line x1="850" y1="160" x2="820" y2="200" class="ep2"/>
+  </g>
+
+  <!-- particles / nodes -->
+  <g>
+    <circle cx="120" cy="60" r="2.5" fill="#c9a0dc" opacity="0.5" class="d1 p1"/>
+    <circle cx="250" cy="110" r="1.8" fill="#e8b4f8" opacity="0.4" class="d2 p2"/>
+    <circle cx="400" cy="80" r="3" fill="#c9a0dc" opacity="0.6" class="d3 p1"/>
+    <circle cx="520" cy="130" r="2" fill="#d4b0e8" opacity="0.4" class="d4 p2"/>
+    <circle cx="680" cy="70" r="2.8" fill="#c9a0dc" opacity="0.5" class="d5 p1"/>
+    <circle cx="800" cy="120" r="1.5" fill="#e8b4f8" opacity="0.3" class="d6 p2"/>
+    <circle cx="80" cy="200" r="2" fill="#c9a0dc" opacity="0.4" class="d3 p1"/>
+    <circle cx="200" cy="170" r="2.5" fill="#d4b0e8" opacity="0.5" class="d1 p2"/>
+    <circle cx="350" cy="220" r="1.8" fill="#c9a0dc" opacity="0.4" class="d5 p1"/>
+    <circle cx="500" cy="190" r="3" fill="#e8b4f8" opacity="0.5" class="d2 p2"/>
+    <circle cx="650" cy="240" r="2" fill="#c9a0dc" opacity="0.4" class="d4 p1"/>
+    <circle cx="820" cy="200" r="2.5" fill="#d4b0e8" opacity="0.5" class="d6 p2"/>
+    <circle cx="50" cy="140" r="1.5" fill="#c9a0dc" opacity="0.3" class="d2 p1"/>
+    <circle cx="850" cy="160" r="2" fill="#e8b4f8" opacity="0.3" class="d3 p2"/>
+    <!-- scattered small ones -->
+    <circle cx="160" cy="260" r="1" fill="#c9a0dc" opacity="0.2" class="d4 p1"/>
+    <circle cx="300" cy="40" r="1.2" fill="#d4b0e8" opacity="0.25" class="d1 p2"/>
+    <circle cx="580" cy="260" r="1" fill="#c9a0dc" opacity="0.2" class="d6 p1"/>
+    <circle cx="750" cy="30" r="1.3" fill="#e8b4f8" opacity="0.2" class="d2 p2"/>
+    <circle cx="440" cy="270" r="1" fill="#c9a0dc" opacity="0.15" class="d5 p1"/>
+    <circle cx="620" cy="35" r="0.8" fill="#d4b0e8" opacity="0.2" class="d3 p2"/>
+  </g>
+
+  <!-- scanline -->
+  <rect width="900" height="1" fill="#c9a0dc" opacity="0.03" style="animation: scanline 8s linear infinite;"/>
+
+  <!-- main text: glitch layers -->
+  <text x="450" y="135" text-anchor="middle" font-family="monospace" font-size="38" font-weight="bold" fill="#ff6b9d" opacity="0" style="animation: glitch-r 4s ease-in-out infinite;">messier.exe</text>
+  <text x="450" y="135" text-anchor="middle" font-family="monospace" font-size="38" font-weight="bold" fill="#6bc9ff" opacity="0" style="animation: glitch-c 4s ease-in-out infinite 0.05s;">messier.exe</text>
+  <text x="450" y="135" text-anchor="middle" font-family="monospace" font-size="38" font-weight="bold" fill="#e2e8f0" style="animation: glitch 4s ease-in-out infinite;">messier.exe</text>
+
+  <!-- subtitle -->
+  <text x="450" y="170" text-anchor="middle" font-family="monospace" font-size="13" fill="#8b949e" style="animation: fade-sub 10s ease-in-out infinite;">building sonic systems for feeling machines</text>
+
+  <!-- bottom whisper -->
+  <text x="450" y="280" text-anchor="middle" font-family="monospace" font-size="9" fill="#484f58" opacity="0.5" style="animation: fade-sub 12s ease-in-out infinite 2s;">edges between nodes. intelligence without centre.</text>
+</svg>

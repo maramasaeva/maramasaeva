@@ -1,6 +1,6 @@
-### messier
-
-ai engineer. music producer. writer. building sonic systems for feeling machines.
+<p align="center">
+  <img src="header.svg" alt="messier.exe" width="900"/>
+</p>
 
 i code like i make music. its not just about the product. the process is the goal in itself. every commit matters.
 
@@ -75,7 +75,7 @@ i run multiple ai agents simultaneously:some writing code, some researching, som
 
 - **[messier-systems](https://github.com/maramasaeva/messier-systems)**:my personal site. next.js, terminal aesthetic, spotify integration, substack rss. [live →](https://messier-systems.vercel.app)
 - **[mcp-server-starter](https://github.com/maramasaeva/mcp-server-starter)**:open-source mcp server template. learn, generate, validate. extracted from production servers.
-- **[activity-mirror](https://github.com/maramasaeva/activity-mirror)**:commit log from production ai systems (14+ mcp servers, agentic architectures, generative tooling)
+- **[activity-mirror](https://github.com/maramasaeva/activity-mirror)**:commit log from production ai systems (20+ mcp servers, agentic architectures, generative tooling)
 - **[codance](https://github.com/maramasaeva/codance)**:ai-driven interactive dance experiences
 - **[pythia](https://github.com/maramasaeva/pythia)**:moral judgement machine (master thesis, 2022)
 - **[sc_generator](https://github.com/maramasaeva/sc_generator)**:supercollider generator for poets, programmers, artists, and engineers
