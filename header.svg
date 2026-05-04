@@ -1,119 +1,398 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300">
-  <defs>
-    <style>
-      @keyframes drift1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(12px,-8px); } }
-      @keyframes drift2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-10px,14px); } }
-      @keyframes drift3 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(8px,10px); } }
-      @keyframes drift4 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-14px,-6px); } }
-      @keyframes drift5 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(6px,-12px); } }
-      @keyframes drift6 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-8px,8px); } }
-      @keyframes pulse { 0%,100% { opacity: 0.3; } 50% { opacity: 0.7; } }
-      @keyframes pulse2 { 0%,100% { opacity: 0.2; } 50% { opacity: 0.5; } }
-      @keyframes glitch {
-        0%,87%,100% { transform: translate(0,0); opacity: 1; }
-        88% { transform: translate(-2px,1px); opacity: 0.8; }
-        89% { transform: translate(2px,-1px); opacity: 0.9; }
-        90% { transform: translate(-1px,0); opacity: 0.7; }
-        91% { transform: translate(0,0); opacity: 1; }
-      }
-      @keyframes glitch-r {
-        0%,87%,100% { transform: translate(0,0); opacity: 0; }
-        88% { transform: translate(3px,0); opacity: 0.4; }
-        89% { transform: translate(-1px,1px); opacity: 0.3; }
-        90% { transform: translate(2px,-1px); opacity: 0.5; }
-        91% { transform: translate(0,0); opacity: 0; }
-      }
-      @keyframes glitch-c {
-        0%,87%,100% { transform: translate(0,0); opacity: 0; }
-        88% { transform: translate(-3px,1px); opacity: 0.3; }
-        89% { transform: translate(2px,0); opacity: 0.4; }
-        90% { transform: translate(-1px,-1px); opacity: 0.3; }
-        91% { transform: translate(0,0); opacity: 0; }
-      }
-      @keyframes scanline {
-        0% { transform: translateY(-300px); }
-        100% { transform: translateY(300px); }
-      }
-      @keyframes fade-sub { 0%,100% { opacity: 0.5; } 50% { opacity: 0.7; } }
-      @keyframes edge-pulse { 0%,100% { opacity: 0.06; } 50% { opacity: 0.15; } }
-      @keyframes edge-pulse2 { 0%,100% { opacity: 0.04; } 50% { opacity: 0.12; } }
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" shape-rendering="crispEdges">
 
-      .d1 { animation: drift1 14s ease-in-out infinite; }
-      .d2 { animation: drift2 18s ease-in-out infinite; }
-      .d3 { animation: drift3 12s ease-in-out infinite; }
-      .d4 { animation: drift4 16s ease-in-out infinite; }
-      .d5 { animation: drift5 20s ease-in-out infinite; }
-      .d6 { animation: drift6 15s ease-in-out infinite; }
-      .p1 { animation: pulse 6s ease-in-out infinite; }
-      .p2 { animation: pulse2 8s ease-in-out infinite; }
-      .ep { animation: edge-pulse 7s ease-in-out infinite; }
-      .ep2 { animation: edge-pulse2 9s ease-in-out infinite; }
-    </style>
+  <defs>
+    <clipPath id="scr-l"><polygon points="454,223 480,236 480,205 454,192"/></clipPath>
+    <clipPath id="scr-c"><polygon points="484,238 524,258 524,218 484,198"/></clipPath>
+    <clipPath id="scr-r"><polygon points="528,260 554,273 554,240 528,227"/></clipPath>
   </defs>
 
-  <!-- background -->
-  <rect width="900" height="300" fill="#0d1117"/>
+  <!-- ══ BACKGROUND ══ -->
+  <rect width="900" height="450" fill="#08080f"/>
 
-  <!-- network edges -->
-  <g stroke="#c9a0dc" stroke-width="0.5">
-    <line x1="120" y1="60" x2="250" y2="110" class="ep"/>
-    <line x1="250" y1="110" x2="400" y2="80" class="ep2"/>
-    <line x1="400" y1="80" x2="520" y2="130" class="ep"/>
-    <line x1="520" y1="130" x2="680" y2="70" class="ep2"/>
-    <line x1="680" y1="70" x2="800" y2="120" class="ep"/>
-    <line x1="80" y1="200" x2="200" y2="170" class="ep2"/>
-    <line x1="200" y1="170" x2="350" y2="220" class="ep"/>
-    <line x1="350" y1="220" x2="500" y2="190" class="ep2"/>
-    <line x1="500" y1="190" x2="650" y2="240" class="ep"/>
-    <line x1="650" y1="240" x2="820" y2="200" class="ep2"/>
-    <line x1="120" y1="60" x2="200" y2="170" class="ep"/>
-    <line x1="250" y1="110" x2="350" y2="220" class="ep2"/>
-    <line x1="520" y1="130" x2="500" y2="190" class="ep"/>
-    <line x1="680" y1="70" x2="650" y2="240" class="ep2"/>
-    <line x1="800" y1="120" x2="820" y2="200" class="ep"/>
-    <line x1="400" y1="80" x2="350" y2="220" class="ep2"/>
-    <line x1="50" y1="140" x2="120" y2="60" class="ep"/>
-    <line x1="50" y1="140" x2="80" y2="200" class="ep2"/>
-    <line x1="850" y1="160" x2="800" y2="120" class="ep"/>
-    <line x1="850" y1="160" x2="820" y2="200" class="ep2"/>
-  </g>
-
-  <!-- particles / nodes -->
+  <!-- ══ AMBIENT PARTICLES ══ -->
   <g>
-    <circle cx="120" cy="60" r="2.5" fill="#c9a0dc" opacity="0.5" class="d1 p1"/>
-    <circle cx="250" cy="110" r="1.8" fill="#e8b4f8" opacity="0.4" class="d2 p2"/>
-    <circle cx="400" cy="80" r="3" fill="#c9a0dc" opacity="0.6" class="d3 p1"/>
-    <circle cx="520" cy="130" r="2" fill="#d4b0e8" opacity="0.4" class="d4 p2"/>
-    <circle cx="680" cy="70" r="2.8" fill="#c9a0dc" opacity="0.5" class="d5 p1"/>
-    <circle cx="800" cy="120" r="1.5" fill="#e8b4f8" opacity="0.3" class="d6 p2"/>
-    <circle cx="80" cy="200" r="2" fill="#c9a0dc" opacity="0.4" class="d3 p1"/>
-    <circle cx="200" cy="170" r="2.5" fill="#d4b0e8" opacity="0.5" class="d1 p2"/>
-    <circle cx="350" cy="220" r="1.8" fill="#c9a0dc" opacity="0.4" class="d5 p1"/>
-    <circle cx="500" cy="190" r="3" fill="#e8b4f8" opacity="0.5" class="d2 p2"/>
-    <circle cx="650" cy="240" r="2" fill="#c9a0dc" opacity="0.4" class="d4 p1"/>
-    <circle cx="820" cy="200" r="2.5" fill="#d4b0e8" opacity="0.5" class="d6 p2"/>
-    <circle cx="50" cy="140" r="1.5" fill="#c9a0dc" opacity="0.3" class="d2 p1"/>
-    <circle cx="850" cy="160" r="2" fill="#e8b4f8" opacity="0.3" class="d3 p2"/>
-    <!-- scattered small ones -->
-    <circle cx="160" cy="260" r="1" fill="#c9a0dc" opacity="0.2" class="d4 p1"/>
-    <circle cx="300" cy="40" r="1.2" fill="#d4b0e8" opacity="0.25" class="d1 p2"/>
-    <circle cx="580" cy="260" r="1" fill="#c9a0dc" opacity="0.2" class="d6 p1"/>
-    <circle cx="750" cy="30" r="1.3" fill="#e8b4f8" opacity="0.2" class="d2 p2"/>
-    <circle cx="440" cy="270" r="1" fill="#c9a0dc" opacity="0.15" class="d5 p1"/>
-    <circle cx="620" cy="35" r="0.8" fill="#d4b0e8" opacity="0.2" class="d3 p2"/>
+    <circle cx="80" cy="60" r="1" fill="#fff" opacity="0.15"><animate attributeName="opacity" values="0.1;0.4;0.1" dur="3s" repeatCount="indefinite"/></circle>
+    <circle cx="180" cy="120" r="0.8" fill="#fff" opacity="0.1"><animate attributeName="opacity" values="0.08;0.3;0.08" dur="4.2s" repeatCount="indefinite"/></circle>
+    <circle cx="50" cy="200" r="0.6" fill="#c8f060" opacity="0.08"><animate attributeName="opacity" values="0.05;0.2;0.05" dur="5s" repeatCount="indefinite"/></circle>
+    <circle cx="140" cy="350" r="0.7" fill="#fff" opacity="0.1"><animate attributeName="opacity" values="0.08;0.25;0.08" dur="3.5s" repeatCount="indefinite"/></circle>
+    <circle cx="750" cy="80" r="0.9" fill="#fff" opacity="0.12"><animate attributeName="opacity" values="0.08;0.35;0.08" dur="4s" repeatCount="indefinite"/></circle>
+    <circle cx="820" cy="180" r="0.7" fill="#c8f060" opacity="0.06"><animate attributeName="opacity" values="0.04;0.15;0.04" dur="6s" repeatCount="indefinite"/></circle>
+    <circle cx="850" cy="300" r="0.8" fill="#fff" opacity="0.1"><animate attributeName="opacity" values="0.06;0.25;0.06" dur="3.8s" repeatCount="indefinite"/></circle>
+    <circle cx="700" cy="400" r="0.5" fill="#fff" opacity="0.08"><animate attributeName="opacity" values="0.05;0.2;0.05" dur="5.5s" repeatCount="indefinite"/></circle>
+    <circle cx="200" cy="420" r="0.6" fill="#c060f0" opacity="0.06"><animate attributeName="opacity" values="0.04;0.15;0.04" dur="4.5s" repeatCount="indefinite"/></circle>
+    <circle cx="650" cy="50" r="1.1" fill="#fff" opacity="0.1"><animate attributeName="opacity" values="0.06;0.3;0.06" dur="3.2s" repeatCount="indefinite"/></circle>
+    <circle cx="100" cy="280" r="0.5" fill="#fff" opacity="0.08"><animate attributeName="opacity" values="0.05;0.2;0.05" dur="4.8s" repeatCount="indefinite"/></circle>
+    <circle cx="800" cy="380" r="0.6" fill="#fff" opacity="0.07"><animate attributeName="opacity" values="0.04;0.18;0.04" dur="5.2s" repeatCount="indefinite"/></circle>
   </g>
 
-  <!-- scanline -->
-  <rect width="900" height="1" fill="#c9a0dc" opacity="0.03" style="animation: scanline 8s linear infinite;"/>
+  <!-- ══ ROOM: FLOOR ══ -->
+  <polygon points="450,200 650,300 450,400 250,300" fill="#131420"/>
 
-  <!-- main text: glitch layers -->
-  <text x="450" y="135" text-anchor="middle" font-family="monospace" font-size="38" font-weight="bold" fill="#ff6b9d" opacity="0" style="animation: glitch-r 4s ease-in-out infinite;">messier.exe</text>
-  <text x="450" y="135" text-anchor="middle" font-family="monospace" font-size="38" font-weight="bold" fill="#6bc9ff" opacity="0" style="animation: glitch-c 4s ease-in-out infinite 0.05s;">messier.exe</text>
-  <text x="450" y="135" text-anchor="middle" font-family="monospace" font-size="38" font-weight="bold" fill="#e2e8f0" style="animation: glitch 4s ease-in-out infinite;">messier.exe</text>
+  <!-- Floor grid -->
+  <g stroke="#1a1a2e" stroke-width="0.5" opacity="0.4">
+    <line x1="290" y1="280" x2="490" y2="380"/>
+    <line x1="330" y1="260" x2="530" y2="360"/>
+    <line x1="370" y1="240" x2="570" y2="340"/>
+    <line x1="410" y1="220" x2="610" y2="320"/>
+    <line x1="490" y1="220" x2="290" y2="320"/>
+    <line x1="530" y1="240" x2="330" y2="340"/>
+    <line x1="570" y1="260" x2="370" y2="360"/>
+    <line x1="610" y1="280" x2="410" y2="380"/>
+  </g>
 
-  <!-- subtitle -->
-  <text x="450" y="170" text-anchor="middle" font-family="monospace" font-size="13" fill="#8b949e" style="animation: fade-sub 10s ease-in-out infinite;">building sonic systems for feeling machines</text>
+  <!-- ══ ROOM: WALLS ══ -->
+  <polygon points="250,300 450,200 450,60 250,160" fill="#0d0d18"/>
+  <polygon points="450,200 650,300 650,160 450,60" fill="#10101e"/>
+  <line x1="450" y1="60" x2="450" y2="200" stroke="#1a1a30" stroke-width="0.5"/>
 
-  <!-- bottom whisper -->
-  <text x="450" y="280" text-anchor="middle" font-family="monospace" font-size="9" fill="#484f58" opacity="0.5" style="animation: fade-sub 12s ease-in-out infinite 2s;">edges between nodes. intelligence without centre.</text>
+  <!-- LED strip along wall-floor junction -->
+  <line x1="250" y1="300" x2="450" y2="200" stroke="#c8f060" stroke-width="1.5" opacity="0.06">
+    <animate attributeName="opacity" values="0.03;0.1;0.03" dur="4s" repeatCount="indefinite"/>
+  </line>
+  <line x1="450" y1="200" x2="650" y2="300" stroke="#c8f060" stroke-width="1.5" opacity="0.06">
+    <animate attributeName="opacity" values="0.03;0.1;0.03" dur="4s" begin="2s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- ══ WINDOW ON LEFT WALL ══ -->
+  <polygon points="310,228 400,183 400,123 310,168" fill="#060610"/>
+  <polygon points="312,226 398,181 398,125 312,170" fill="#090914"/>
+  <line x1="355" y1="198" x2="355" y2="148" stroke="#1a1a2e" stroke-width="0.5"/>
+  <line x1="312" y1="191" x2="398" y2="146" stroke="#1a1a2e" stroke-width="0.5"/>
+  <!-- Stars through window -->
+  <circle cx="330" cy="155" r="0.8" fill="#fff" opacity="0.4"><animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" repeatCount="indefinite"/></circle>
+  <circle cx="350" cy="142" r="0.5" fill="#fff" opacity="0.3"><animate attributeName="opacity" values="0.2;0.6;0.2" dur="3s" repeatCount="indefinite"/></circle>
+  <circle cx="375" cy="150" r="0.6" fill="#fff" opacity="0.35"><animate attributeName="opacity" values="0.25;0.7;0.25" dur="2.5s" repeatCount="indefinite"/></circle>
+  <circle cx="385" cy="136" r="0.4" fill="#fff" opacity="0.2"><animate attributeName="opacity" values="0.1;0.5;0.1" dur="4s" repeatCount="indefinite"/></circle>
+  <circle cx="325" cy="172" r="0.5" fill="#fff" opacity="0.25"><animate attributeName="opacity" values="0.15;0.5;0.15" dur="3.5s" repeatCount="indefinite"/></circle>
+  <circle cx="365" cy="133" r="1.5" fill="#dddde8" opacity="0.08"/>
+
+  <!-- ══ POSTER ON RIGHT WALL ══ -->
+  <polygon points="540,170 600,200 600,140 540,110" fill="#161628"/>
+  <polygon points="542,168 598,198 598,142 542,112" fill="#0c0c18"/>
+  <!-- Waveform art on poster -->
+  <line x1="548" y1="165" x2="548" y2="155" stroke="#c060f0" stroke-width="1" opacity="0.3"/>
+  <line x1="554" y1="168" x2="554" y2="148" stroke="#c060f0" stroke-width="1" opacity="0.25"/>
+  <line x1="560" y1="170" x2="560" y2="152" stroke="#c060f0" stroke-width="1" opacity="0.35"/>
+  <line x1="566" y1="173" x2="566" y2="158" stroke="#c060f0" stroke-width="1" opacity="0.2"/>
+  <line x1="572" y1="175" x2="572" y2="160" stroke="#c060f0" stroke-width="1" opacity="0.3"/>
+  <line x1="578" y1="178" x2="578" y2="165" stroke="#c060f0" stroke-width="1" opacity="0.25"/>
+  <line x1="584" y1="180" x2="584" y2="168" stroke="#c060f0" stroke-width="1" opacity="0.35"/>
+  <line x1="590" y1="183" x2="590" y2="172" stroke="#c060f0" stroke-width="1" opacity="0.2"/>
+
+  <!-- ══ SHELF ON LEFT WALL ══ -->
+  <polygon points="280,220 350,185 350,182 280,217" fill="#1a1a2e"/>
+  <!-- Books on shelf -->
+  <polygon points="285,217 292,213 292,206 285,210" fill="#3a2840"/>
+  <polygon points="293,213 299,210 299,204 293,207" fill="#283848"/>
+  <polygon points="300,210 305,207 305,202 300,205" fill="#384028"/>
+  <polygon points="306,207 311,205 311,200 306,203" fill="#402838"/>
+
+  <!-- ══ DESK ══ -->
+  <polygon points="450,219 570,279 530,299 410,239" fill="#1a1a2e"/>
+  <polygon points="410,239 530,299 530,318 410,258" fill="#141424"/>
+  <polygon points="530,299 570,279 570,298 530,318" fill="#16162a"/>
+  <!-- Desk edge highlights -->
+  <line x1="410" y1="239" x2="530" y2="299" stroke="#222240" stroke-width="0.5"/>
+  <line x1="450" y1="219" x2="570" y2="279" stroke="#222240" stroke-width="0.5"/>
+
+  <!-- ══ KEYBOARD ══ -->
+  <polygon points="458,260 508,285 498,291 448,266" fill="#18182c"/>
+  <polygon points="460,261 506,284 497,290 450,267" fill="#1e1e34"/>
+  <!-- Key rows -->
+  <line x1="455" y1="270" x2="502" y2="293" stroke="#252540" stroke-width="0.4"/>
+  <line x1="458" y1="274" x2="505" y2="287" stroke="#252540" stroke-width="0.4"/>
+  <line x1="462" y1="263" x2="504" y2="284" stroke="#252540" stroke-width="0.4"/>
+  <!-- Typing glow -->
+  <polygon points="458,260 508,285 498,291 448,266" fill="#c8f060" opacity="0">
+    <animate attributeName="opacity" values="0;0.03;0;0;0.02;0;0.04;0" dur="0.6s" repeatCount="indefinite"/>
+  </polygon>
+
+  <!-- Mouse -->
+  <ellipse cx="538" cy="290" rx="4" ry="3" fill="#1c1c30" transform="rotate(27 538 290)"/>
+
+  <!-- ══ COFFEE CUP ══ -->
+  <polygon points="556,268 562,271 560,264 554,261" fill="#8b6b4a"/>
+  <polygon points="554,261 560,264 560,268 554,265" fill="#7a5a3a"/>
+  <polygon points="554,258 560,261 560,264 554,261" fill="#9b7b5a"/>
+  <!-- Steam -->
+  <line x1="556" y1="255" x2="555" y2="249" stroke="#666" stroke-width="0.5" opacity="0.2">
+    <animate attributeName="y1" values="255;252;255" dur="2.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.15;0.35;0.15" dur="2.5s" repeatCount="indefinite"/>
+  </line>
+  <line x1="559" y1="254" x2="560" y2="247" stroke="#666" stroke-width="0.5" opacity="0.15">
+    <animate attributeName="y1" values="254;250;254" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.1;0.3;0.1" dur="3s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- ══ MONITOR GLOW ══ -->
+  <polygon points="440,240 570,280 570,180 440,180" fill="#c8f060" opacity="0.015">
+    <animate attributeName="opacity" values="0.01;0.025;0.01" dur="3s" repeatCount="indefinite"/>
+  </polygon>
+
+  <!-- ══ LEFT MONITOR ══ -->
+  <polygon points="451,225 481,238 481,203 451,190" fill="#282840"/>
+  <polygon points="454,223 480,236 480,205 454,192" fill="#0a0e14"/>
+  <!-- Screen content: terminal lines -->
+  <g clip-path="url(#scr-l)">
+    <line x1="456" y1="196" x2="475" y2="206" stroke="#c8f060" stroke-width="1.2" opacity="0.7"/>
+    <line x1="456" y1="200" x2="469" y2="207" stroke="#c8f060" stroke-width="1.2" opacity="0.45"/>
+    <line x1="456" y1="204" x2="477" y2="215" stroke="#c8f060" stroke-width="1.2" opacity="0.65"/>
+    <line x1="456" y1="208" x2="466" y2="213" stroke="#60c0f0" stroke-width="1.2" opacity="0.55"/>
+    <line x1="456" y1="212" x2="473" y2="221" stroke="#c8f060" stroke-width="1.2" opacity="0.35"/>
+    <line x1="456" y1="216" x2="470" y2="223" stroke="#888" stroke-width="1.2" opacity="0.25"/>
+    <line x1="456" y1="220" x2="464" y2="224" stroke="#c8f060" stroke-width="1.2" opacity="0.5"/>
+    <!-- Cursor -->
+    <rect x="465" y="219" width="5" height="2" fill="#c8f060">
+      <animate attributeName="opacity" values="0.9;0;0.9" dur="1s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <!-- Monitor stand -->
+  <line x1="467" y1="237" x2="467" y2="242" stroke="#282840" stroke-width="2"/>
+  <line x1="462" y1="243" x2="472" y2="248" stroke="#282840" stroke-width="1.5"/>
+
+  <!-- ══ CENTER MONITOR (larger) ══ -->
+  <polygon points="481,240 527,260 527,216 481,196" fill="#282840"/>
+  <polygon points="484,238 524,258 524,218 484,198" fill="#0a0e14"/>
+  <!-- Screen content: code editor -->
+  <g clip-path="url(#scr-c)">
+    <line x1="487" y1="204" x2="515" y2="218" stroke="#f0c060" stroke-width="1.2" opacity="0.6"/>
+    <line x1="487" y1="208" x2="508" y2="219" stroke="#e0e0d0" stroke-width="1.2" opacity="0.4"/>
+    <line x1="487" y1="212" x2="518" y2="228" stroke="#c8f060" stroke-width="1.2" opacity="0.55"/>
+    <line x1="487" y1="216" x2="506" y2="226" stroke="#e0e0d0" stroke-width="1.2" opacity="0.35"/>
+    <line x1="487" y1="220" x2="520" y2="237" stroke="#60c0f0" stroke-width="1.2" opacity="0.5"/>
+    <line x1="487" y1="224" x2="510" y2="236" stroke="#c8f060" stroke-width="1.2" opacity="0.45"/>
+    <line x1="487" y1="228" x2="516" y2="243" stroke="#888" stroke-width="1.2" opacity="0.3"/>
+    <line x1="487" y1="232" x2="504" y2="241" stroke="#f0c060" stroke-width="1.2" opacity="0.4"/>
+    <line x1="487" y1="236" x2="512" y2="249" stroke="#e0e0d0" stroke-width="1.2" opacity="0.35"/>
+    <!-- Cursor -->
+    <rect x="513" y="235" width="5" height="2" fill="#e0e0d0">
+      <animate attributeName="opacity" values="0.9;0;0.9" dur="1.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <!-- Monitor stand -->
+  <line x1="504" y1="259" x2="504" y2="265" stroke="#282840" stroke-width="3"/>
+  <line x1="496" y1="266" x2="512" y2="274" stroke="#282840" stroke-width="1.5"/>
+
+  <!-- ══ RIGHT MONITOR ══ -->
+  <polygon points="525,262 557,275 557,238 525,225" fill="#282840"/>
+  <polygon points="528,260 554,273 554,240 528,227" fill="#0a0e14"/>
+  <!-- Screen content: music waveform -->
+  <g clip-path="url(#scr-r)">
+    <text x="530" y="236" font-family="monospace" font-size="3" fill="#c060f0" opacity="0.5">messier - ep03</text>
+    <rect x="530" y="250" width="2" height="10" fill="#c060f0" opacity="0.5">
+      <animate attributeName="height" values="10;16;7;12;10" dur="1.5s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="250;247;252;249;250" dur="1.5s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="534" y="248" width="2" height="14" fill="#c060f0" opacity="0.4">
+      <animate attributeName="height" values="14;8;16;10;14" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="248;251;247;250;248" dur="1.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="538" y="249" width="2" height="12" fill="#c060f0" opacity="0.6">
+      <animate attributeName="height" values="12;18;9;14;12" dur="1.3s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="249;246;251;248;249" dur="1.3s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="542" y="251" width="2" height="9" fill="#c060f0" opacity="0.45">
+      <animate attributeName="height" values="9;14;6;11;9" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="251;248;253;250;251" dur="2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="546" y="247" width="2" height="16" fill="#c060f0" opacity="0.55">
+      <animate attributeName="height" values="16;10;18;12;16" dur="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="247;250;246;249;247" dur="1.6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="550" y="250" width="2" height="11" fill="#c060f0" opacity="0.4">
+      <animate attributeName="height" values="11;16;8;13;11" dur="1.4s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="250;247;252;249;250" dur="1.4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <!-- Monitor stand -->
+  <line x1="541" y1="274" x2="541" y2="279" stroke="#282840" stroke-width="2"/>
+  <line x1="536" y1="280" x2="546" y2="285" stroke="#282840" stroke-width="1.5"/>
+
+  <!-- ══ CHAIR ══ -->
+  <polygon points="440,280 480,300 470,306 430,286" fill="#1c1c32"/>
+  <polygon points="432,260 442,265 440,280 430,275" fill="#202038"/>
+  <polygon points="442,265 475,282 470,296 440,280" fill="#1a1a30"/>
+  <!-- Chair base -->
+  <line x1="455" y1="303" x2="455" y2="316" stroke="#18182c" stroke-width="1.5"/>
+  <circle cx="445" cy="318" r="2" fill="#18182c"/>
+  <circle cx="465" cy="324" r="2" fill="#18182c"/>
+  <circle cx="448" cy="325" r="2" fill="#18182c"/>
+
+  <!-- ══ CHARACTER (pixel art, 3px per pixel) ══ -->
+  <!-- Head: hair -->
+  <g fill="#1a1a28">
+    <rect x="468" y="248" width="3" height="3"/>
+    <rect x="471" y="248" width="3" height="3"/>
+    <rect x="474" y="248" width="3" height="3"/>
+    <rect x="465" y="251" width="3" height="3"/>
+    <rect x="468" y="251" width="3" height="3"/>
+    <rect x="471" y="251" width="3" height="3"/>
+    <rect x="474" y="251" width="3" height="3"/>
+    <rect x="477" y="251" width="3" height="3"/>
+    <rect x="462" y="254" width="3" height="3"/>
+    <rect x="465" y="254" width="3" height="3"/>
+    <rect x="468" y="254" width="3" height="3"/>
+    <rect x="471" y="254" width="3" height="3"/>
+    <rect x="474" y="254" width="3" height="3"/>
+    <rect x="477" y="254" width="3" height="3"/>
+    <rect x="480" y="254" width="3" height="3"/>
+    <rect x="462" y="257" width="3" height="3"/>
+    <rect x="465" y="257" width="3" height="3"/>
+    <rect x="468" y="257" width="3" height="3"/>
+    <rect x="471" y="257" width="3" height="3"/>
+    <rect x="474" y="257" width="3" height="3"/>
+    <rect x="477" y="257" width="3" height="3"/>
+    <rect x="480" y="257" width="3" height="3"/>
+    <rect x="465" y="260" width="3" height="3"/>
+    <rect x="468" y="260" width="3" height="3"/>
+    <rect x="471" y="260" width="3" height="3"/>
+    <rect x="474" y="260" width="3" height="3"/>
+    <rect x="477" y="260" width="3" height="3"/>
+  </g>
+
+  <!-- Headphones -->
+  <g fill="#333350">
+    <rect x="460" y="254" width="3" height="8"/>
+    <rect x="481" y="254" width="3" height="8"/>
+    <rect x="462" y="249" width="19" height="2"/>
+  </g>
+
+  <!-- Neck -->
+  <g fill="#c49a6c">
+    <rect x="468" y="263" width="3" height="3"/>
+    <rect x="471" y="263" width="3" height="3"/>
+    <rect x="474" y="263" width="3" height="3"/>
+  </g>
+
+  <!-- Body: hoodie -->
+  <g fill="#222238">
+    <rect x="459" y="266" width="3" height="3"/>
+    <rect x="462" y="266" width="3" height="3"/>
+    <rect x="465" y="266" width="3" height="3"/>
+    <rect x="468" y="266" width="3" height="3"/>
+    <rect x="471" y="266" width="3" height="3"/>
+    <rect x="474" y="266" width="3" height="3"/>
+    <rect x="477" y="266" width="3" height="3"/>
+    <rect x="480" y="266" width="3" height="3"/>
+    <rect x="483" y="266" width="3" height="3"/>
+    <rect x="462" y="269" width="3" height="3"/>
+    <rect x="465" y="269" width="3" height="3"/>
+    <rect x="468" y="269" width="3" height="3"/>
+    <rect x="471" y="269" width="3" height="3"/>
+    <rect x="474" y="269" width="3" height="3"/>
+    <rect x="477" y="269" width="3" height="3"/>
+    <rect x="480" y="269" width="3" height="3"/>
+    <rect x="465" y="272" width="3" height="3"/>
+    <rect x="468" y="272" width="3" height="3"/>
+    <rect x="471" y="272" width="3" height="3"/>
+    <rect x="474" y="272" width="3" height="3"/>
+    <rect x="477" y="272" width="3" height="3"/>
+    <rect x="468" y="275" width="3" height="3"/>
+    <rect x="471" y="275" width="3" height="3"/>
+    <rect x="474" y="275" width="3" height="3"/>
+  </g>
+
+  <!-- Arms: sleeves reaching to keyboard -->
+  <g fill="#282848">
+    <rect x="456" y="266" width="3" height="3"/>
+    <rect x="486" y="266" width="3" height="3"/>
+    <rect x="453" y="269" width="3" height="3"/>
+    <rect x="456" y="269" width="3" height="3"/>
+    <rect x="483" y="269" width="3" height="3"/>
+    <rect x="486" y="269" width="3" height="3"/>
+    <rect x="450" y="272" width="3" height="3"/>
+    <rect x="453" y="272" width="3" height="3"/>
+    <rect x="480" y="272" width="3" height="3"/>
+    <rect x="483" y="272" width="3" height="3"/>
+    <!-- Typing hands (animated) -->
+    <rect x="450" y="275" width="3" height="3">
+      <animate attributeName="y" values="275;274;275" dur="0.35s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="453" y="275" width="3" height="3">
+      <animate attributeName="y" values="275;274;275" dur="0.25s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="480" y="275" width="3" height="3">
+      <animate attributeName="y" values="275;274;275" dur="0.4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="483" y="275" width="3" height="3">
+      <animate attributeName="y" values="275;274;275" dur="0.3s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- ══ PLANT ══ -->
+  <g>
+    <rect x="310" y="336" width="12" height="8" fill="#7a5030"/>
+    <rect x="308" y="333" width="16" height="4" fill="#8b6040"/>
+    <rect x="313" y="327" width="3" height="6" fill="#2d6b3f"/>
+    <rect x="317" y="323" width="3" height="10" fill="#3a8050"/>
+    <rect x="308" y="325" width="3" height="8" fill="#2d6b3f"/>
+    <rect x="321" y="327" width="3" height="6" fill="#2d6b3f"/>
+    <rect x="315" y="319" width="3" height="6" fill="#4a9960">
+      <animate attributeName="x" values="315;316;315;314;315" dur="4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="310" y="321" width="3" height="5" fill="#3a8050">
+      <animate attributeName="x" values="310;309;310;311;310" dur="5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- ══ CAT ══ -->
+  <g transform="translate(370, 355)">
+    <ellipse cx="0" cy="0" rx="10" ry="5" fill="#2a2a3a" shape-rendering="auto"/>
+    <circle cx="-8" cy="-2" r="4" fill="#2a2a3a" shape-rendering="auto"/>
+    <polygon points="-11,-5 -10,-9 -8,-5" fill="#333345"/>
+    <polygon points="-6,-5 -5,-9 -3,-5" fill="#333345"/>
+    <path d="M 8,0 Q 14,-4 16,0" stroke="#2a2a3a" stroke-width="2.5" fill="none" shape-rendering="auto">
+      <animate attributeName="d" values="M 8,0 Q 14,-4 16,0;M 8,0 Q 14,-7 18,-2;M 8,0 Q 14,-4 16,0" dur="3s" repeatCount="indefinite"/>
+    </path>
+    <!-- Closed eyes -->
+    <line x1="-10" y1="-2" x2="-8" y2="-2" stroke="#444" stroke-width="0.5"/>
+    <line x1="-6" y1="-2" x2="-4" y2="-2" stroke="#444" stroke-width="0.5"/>
+  </g>
+
+  <!-- ══ FLOATING TEXT: LEFT SIDE ══ -->
+  <g font-family="'Courier New',monospace" opacity="0.18">
+    <text x="60" y="130" font-size="9" fill="#c8f060">messier@system:~/build$</text>
+    <text x="60" y="146" font-size="8" fill="#888">deploying mcp servers;</text>
+    <text x="60" y="160" font-size="8" fill="#888">composing generative sound;</text>
+    <text x="60" y="174" font-size="8" fill="#888">thinking about thinking;</text>
+    <text x="60" y="190" font-size="9" fill="#c8f060">$<tspan fill="#c8f060"> _</tspan>
+      <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+    </text>
+  </g>
+
+  <!-- ══ FLOATING TEXT: RIGHT SIDE ══ -->
+  <g font-family="'Courier New',monospace" opacity="0.15">
+    <text x="710" y="120" font-size="8" fill="#888">mcp servers</text>
+    <text x="710" y="134" font-size="8" fill="#888">agentic architectures</text>
+    <text x="710" y="148" font-size="8" fill="#888">generative sound</text>
+    <text x="710" y="162" font-size="8" fill="#888">creative ai tooling</text>
+    <text x="710" y="180" font-size="7" fill="#555">leuven, belgium</text>
+  </g>
+
+  <!-- ══ TITLE: messier.exe WITH GLITCH ══ -->
+  <!-- Main text -->
+  <text x="450" y="38" text-anchor="middle" font-family="'Courier New',monospace" font-size="28" font-weight="bold" fill="#e8e8e0">messier.exe
+    <animate attributeName="x" values="450;450;450;450;450;448;452;449;450;450" keyTimes="0;0.8;0.84;0.86;0.88;0.9;0.93;0.96;0.98;1" dur="5s" repeatCount="indefinite"/>
+  </text>
+  <!-- Red glitch -->
+  <text x="452" y="38" text-anchor="middle" font-family="'Courier New',monospace" font-size="28" font-weight="bold" fill="#ff4060" opacity="0">messier.exe
+    <animate attributeName="opacity" values="0;0;0;0;0;0.3;0.15;0.35;0;0" keyTimes="0;0.8;0.84;0.86;0.88;0.9;0.93;0.96;0.98;1" dur="5s" repeatCount="indefinite"/>
+    <animate attributeName="x" values="452;452;452;452;452;454;449;453;452;452" keyTimes="0;0.8;0.84;0.86;0.88;0.9;0.93;0.96;0.98;1" dur="5s" repeatCount="indefinite"/>
+  </text>
+  <!-- Cyan glitch -->
+  <text x="448" y="38" text-anchor="middle" font-family="'Courier New',monospace" font-size="28" font-weight="bold" fill="#60c0f0" opacity="0">messier.exe
+    <animate attributeName="opacity" values="0;0;0;0;0;0.2;0.3;0.1;0;0" keyTimes="0;0.8;0.84;0.86;0.88;0.9;0.93;0.96;0.98;1" dur="5s" repeatCount="indefinite"/>
+    <animate attributeName="x" values="448;448;448;448;448;446;451;447;448;448" keyTimes="0;0.8;0.84;0.86;0.88;0.9;0.93;0.96;0.98;1" dur="5s" repeatCount="indefinite"/>
+  </text>
+
+  <!-- Subtitle -->
+  <text x="450" y="56" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" fill="#555" opacity="0.4">building systems; composing sound; thinking about thinking
+    <animate attributeName="opacity" values="0.3;0.5;0.3" dur="8s" repeatCount="indefinite"/>
+  </text>
+
+  <!-- ══ SCANLINE ══ -->
+  <rect x="0" y="0" width="900" height="2" fill="#c8f060" opacity="0.02">
+    <animate attributeName="y" values="-2;450" dur="8s" repeatCount="indefinite"/>
+  </rect>
+
 </svg>
