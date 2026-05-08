@@ -14,6 +14,8 @@ i code like i make music. its not just about the product. the process is the goa
 
 **creative ai tooling**:style-learning content pipelines with validation and compliance. custom llm integrations. a2a workflows. tools that serve writers and artists, computers and machines. thinking collectively.
 
+**autonomous trading systems**:crypto bots that run unsupervised. z-score spread arbitrage, multi-asset momentum, adaptive kelly criterion sizing. built on hyperliquid perps with real-time binance feeds.
+
 ---
 
 #### experience
@@ -79,6 +81,7 @@ i run multiple ai agents simultaneously:some writing code, some researching, som
 - **[codance](https://github.com/maramasaeva/codance)**:ai-driven interactive dance experiences
 - **[pythia](https://github.com/maramasaeva/pythia)**:moral judgement machine (master thesis, 2022)
 - **[sc_generator](https://github.com/maramasaeva/sc_generator)**:supercollider generator for poets, programmers, artists, and engineers
+- **[edgemarket](https://github.com/maramasaeva/edgemarket)**:autonomous crypto trading bot. z-score spread arb on hyperliquid perps, built with claude code in one session
 
 ---
 
