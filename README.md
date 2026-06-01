@@ -2,7 +2,14 @@
   <img src="header.svg" alt="messier.exe" width="900"/>
 </p>
 
-i code like i make music. its not just about the product. the process is the goal in itself. every commit matters.
+
+hai hai 
+i engineer stuffz 
+
+i code like i make music 
+its mostly fun
+but also serious
+we now get serious:
 
 ---
 
